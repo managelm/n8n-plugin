@@ -23,7 +23,7 @@
 
 ---
 
-The `n8n-nodes-managelm` community node brings ManageLM into n8n. Run tasks and scans on your servers, search the whole fleet, act on hosting resources, and react to events — the same features ManageLM exposes to Claude through MCP, except the search of scheduled tasks.
+The `n8n-nodes-managelm` community node brings ManageLM into n8n. Run tasks and scans on your servers, search the whole fleet, act on hosting resources, and react to events — the same features ManageLM exposes to Claude through MCP, except searching and managing scheduled tasks and the `manage_` tools (muting or fixing findings, certificate actions, creating or changing monitors and backups, approving or renaming servers).
 
 ## Features
 
