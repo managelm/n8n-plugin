@@ -27,7 +27,7 @@ export class ManageLmApi implements ICredentialType {
 			typeOptions: { password: true },
 			default: '',
 			placeholder: 'mlm_ak_...',
-			description: 'API key created in Portal > Settings > MCP & API. It acts as you, limited to the authorizations you give it.',
+			description: 'API key created in Portal > Settings > Apps & API. It acts as you, limited to the authorizations you give it.',
 			required: true,
 		},
 	];

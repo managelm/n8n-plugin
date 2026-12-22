@@ -52,7 +52,7 @@ npm install n8n-nodes-managelm
 
 ### 2. Configure credentials
 
-1. In your ManageLM portal, go to **Settings > MCP & API > API Keys**
+1. In your ManageLM portal, go to **Settings > Apps & API > API Keys**
 2. Create a key (`mlm_ak_...`) and tick the authorizations your workflows need — for example **Reports** to start scans, **Hosting** for VM actions, **Credentials** / **Keystore** to search those
 3. In n8n, create a **ManageLM API** credential with your portal URL and API key, then click **Test**
 
@@ -91,13 +91,13 @@ Portals before 1.6.14 returned the rows under a key per search (`agents`, `items
 Start a workflow when a ManageLM event occurs. Webhooks are created by an admin in the portal:
 
 1. Add a **ManageLM Trigger** node and copy its **Production URL**
-2. In the portal, go to **Settings > MCP & API > Webhooks**, paste the URL, choose the event categories and set an **HMAC secret**
+2. In the portal, go to **Settings > Apps & API > Webhooks**, paste the URL, choose the event categories and set an **HMAC secret**
 3. In the trigger node, create a **ManageLM Webhook** credential with the same secret
 4. Optionally pick the exact events to react to (empty = every event the webhook receives)
 
 Deliveries without a valid signature, or whose signed timestamp is more than 5 minutes off the n8n host's clock, are rejected with `403`. A delivery that repeats one already received in those 5 minutes (a replay, or a portal retry) is acknowledged without starting the workflow again. Each n8n process remembers only the deliveries it received: in queue mode with several webhook processes, a repeat that reaches another process can start the workflow a second time.
 
-**Keep the n8n host's clock synchronized (NTP).** Every rejected delivery counts as a failure on the webhook in the portal, including one refused only because the clocks drifted apart, and the portal disables a webhook after 10 failed deliveries in a row. Once the clock is fixed, re-enable the webhook in **Settings > MCP & API > Webhooks**.
+**Keep the n8n host's clock synchronized (NTP).** Every rejected delivery counts as a failure on the webhook in the portal, including one refused only because the clocks drifted apart, and the portal disables a webhook after 10 failed deliveries in a row. Once the clock is fixed, re-enable the webhook in **Settings > Apps & API > Webhooks**.
 
 The portal subscribes to categories; tick each one whose events the workflow needs.
 
@@ -151,7 +151,7 @@ Version 1.0.3 aligns the node with what ManageLM API keys can reach: the same fe
 - **Search Inventory categories** — Service, Package and Hardware no longer exist; pick one of the current categories
 - **Task wait** — Wait for Completion now waits up to Max Wait and then returns the task ID with `still_running: true` instead of failing
 - **Task Get Many status filters** — Pending and Running no longer exist; a running task has the status `sent` (**Sent (Running)**)
-- **ManageLM Trigger** — it no longer creates webhooks. Create one in the portal and a ManageLM Webhook credential as described above, then delete the webhooks that 1.0.0 to 1.0.2 created (Settings > MCP & API > Webhooks)
+- **ManageLM Trigger** — it no longer creates webhooks. Create one in the portal and a ManageLM Webhook credential as described above, then delete the webhooks that 1.0.0 to 1.0.2 created (Settings > Apps & API > Webhooks)
 
 ## Development
 
@@ -166,7 +166,7 @@ npm link             # link into local n8n
 
 - **n8n** v1.0+
 - **ManageLM account** — [sign up free](https://app.managelm.com/register) (up to 10 agents)
-- **API Key** — created by any user in Settings > MCP & API (webhooks for the trigger are set up by an admin)
+- **API Key** — created by any user in Settings > Apps & API (webhooks for the trigger are set up by an admin)
 
 ## Other Integrations
 

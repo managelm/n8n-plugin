@@ -9,7 +9,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 
 /**
  * Every event the portal delivers to webhooks, grouped by the category a
- * ManageLM webhook subscribes to (Settings > MCP & API > Webhooks).
+ * ManageLM webhook subscribes to (Settings > Apps & API > Webhooks).
  */
 const EVENTS: Array<{ name: string; value: string }> = [
 	{ name: 'Agent Approved', value: 'agent.approved' },
@@ -92,7 +92,7 @@ function isFirstDelivery(key: string, forgetAt: number, now: number): boolean {
 /**
  * Starts a workflow when ManageLM delivers a webhook.
  *
- * Webhooks are created by an admin in the portal (Settings > MCP & API >
+ * Webhooks are created by an admin in the portal (Settings > Apps & API >
  * Webhooks), not by this node: API keys cannot manage webhooks. The admin pastes
  * this node's Production URL and a secret there, and the same secret goes into
  * a ManageLM Webhook credential here. Every delivery is HMAC-SHA256 verified
@@ -128,7 +128,7 @@ export class ManageLmTrigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					'Create a webhook in ManageLM (Settings > MCP & API > Webhooks, admins only) with this node\'s Production URL, pick the event categories and set a secret. Put the same secret in the ManageLM Webhook credential.',
+					'Create a webhook in ManageLM (Settings > Apps & API > Webhooks, admins only) with this node\'s Production URL, pick the event categories and set a secret. Put the same secret in the ManageLM Webhook credential.',
 				name: 'setupNotice',
 				type: 'notice',
 				default: '',

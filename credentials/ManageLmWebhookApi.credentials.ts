@@ -24,7 +24,7 @@ export class ManageLmWebhookApi implements ICredentialType {
 			typeOptions: { password: true },
 			required: true,
 			default: '',
-			description: 'The HMAC secret set on the ManageLM webhook (Settings > MCP & API > Webhooks)',
+			description: 'The HMAC secret set on the ManageLM webhook (Settings > Apps & API > Webhooks)',
 		},
 	];
 }
